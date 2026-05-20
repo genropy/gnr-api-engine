@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnr-api-engine"
+version = "0.1.0"
+description = "Application-level facade for introspection and JSON-safe read access to a GenroPy database"
+readme = "README.md"
+license = {text = "LGPL-2.1-or-later"}
+requires-python = ">=3.11"
+authors = [
+    {name = "Softwell Srl", email = "info@genropy.org"},
+]
+maintainers = [
+    {name = "Michele Bertoldi", email = "michele.bertoldi@softwell.it"},
+]
+keywords = ["genro", "genropy", "api", "openapi", "introspection"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Lesser General Public License v2 or later (LGPLv2+)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "genropy",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "flake8>=6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/genropy/genropy"
+Repository = "https://github.com/genropy/genropy"
+Issues = "https://github.com/genropy/genropy/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["gnr.*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
